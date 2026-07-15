@@ -1,0 +1,44 @@
+[worldserver]
+
+###################################################################################################
+# mod-welcome-gifts
+#
+# Mails a one-time openable "Box of Welcome Gifts" to the first character of every new account.
+# Opening the box yields 8-slot bags + starter gear. See modules/mod-welcome-gifts/docs/SPEC.md.
+###################################################################################################
+
+#
+#    WelcomeGifts.Enable
+#        Description: Enable the module (send the welcome gift on a new account's first login).
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+
+WelcomeGifts.Enable = 0
+
+#
+#    WelcomeGifts.Mail.Subject
+#        Description: Subject line of the welcome mail.
+#        Default:     "Box of Welcome Gifts"
+#
+
+WelcomeGifts.Mail.Subject = "Box of Welcome Gifts"
+
+#
+#    WelcomeGifts.Mail.Body
+#        Description: Body text of the welcome mail.
+#
+
+WelcomeGifts.Mail.Body = "Welcome, adventurer! Please accept these bags and starter gear to help you on your journey."
+
+#
+#    WelcomeGifts.Items
+#        Description: Whitespace-separated list of "entry:count" items to mail. The ":count" is
+#                     optional and defaults to 1. If the total exceeds the per-mail attachment cap
+#                     (12) it is split across several mails.
+#        Default:     the single openable "Box of Welcome Gifts" (entry 900110). Opening the box
+#                     yields the bags + starter gear (see data/sql). To mail loose items instead,
+#                     list their entries here (e.g. "900100:4 900101:1 ...").
+#
+
+WelcomeGifts.Items = "900110:1"
