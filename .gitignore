@@ -1,2 +1,10 @@
 /build/
 /conf/*.conf
+
+# Python client-patch tool (tools/)
+tools/dist/
+tools/.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/

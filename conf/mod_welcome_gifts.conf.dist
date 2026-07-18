@@ -14,7 +14,7 @@
 #                     1 - Enabled
 #
 
-WelcomeGifts.Enable = 0
+WelcomeGifts.Enable = 1
 
 #
 #    WelcomeGifts.Mail.Subject

@@ -32,20 +32,25 @@ INSERT INTO `item_template`
 
 -- Melee / physical weapons (class 2). subclass: 7 = 1H sword, 8 = 2H sword, 2 = bow.
 -- InventoryType: 13 = one-hand, 17 = two-hand, 15 = ranged (bow). Offense comes from physical DPS.
+-- RangedModRange is the client-side ranged-attack range multiplier (percent): ranged weapons need
+-- 100 or the client treats their range as 0 and every shot/ability reports "Out of range"; melee
+-- weapons keep 0.
 INSERT INTO `item_template`
-    (`entry`, `class`, `subclass`, `name`, `displayid`, `Quality`, `Flags`, `BuyPrice`, `SellPrice`, `InventoryType`, `AllowableClass`, `ItemLevel`, `RequiredLevel`, `stackable`, `bonding`, `Material`, `sheath`, `dmg_min1`, `dmg_max1`, `dmg_type1`, `delay`, `ammo_type`, `MaxDurability`, `stat_type1`, `stat_value1`, `stat_type2`, `stat_value2`, `description`) VALUES
-    (900104, 2, 7,  'Welcome Recruit''s Blade', 52784, 4, 0, 0, 1, 13, -1, 1, 0, 1, 1, 1, 3, 20, 32, 0, 2000, 0, 75, 32, 7, 7, 7, 'A welcome gift for a new adventurer.'),
-    (900105, 2, 8,  'Welcome Greatsword',      32000, 4, 0, 0, 1, 17, -1, 1, 0, 1, 1, 1, 3, 37, 57, 0, 3600, 0, 120, 32, 8, 7, 10, 'A welcome gift for a new adventurer.'),
-    (900107, 2, 2,  'Welcome Recruit''s Bow',  32080, 4, 0, 0, 1, 15, -1, 1, 0, 1, 1, 1, 3, 28, 44, 0, 2700, 2, 65, 32, 7, 7, 7, 'A welcome gift for a new adventurer.');
+    (`entry`, `class`, `subclass`, `name`, `displayid`, `Quality`, `Flags`, `BuyPrice`, `SellPrice`, `InventoryType`, `AllowableClass`, `ItemLevel`, `RequiredLevel`, `stackable`, `bonding`, `Material`, `sheath`, `dmg_min1`, `dmg_max1`, `dmg_type1`, `delay`, `ammo_type`, `RangedModRange`, `MaxDurability`, `stat_type1`, `stat_value1`, `stat_type2`, `stat_value2`, `description`) VALUES
+    (900104, 2, 7,  'Welcome Recruit''s Blade', 52784, 4, 0, 0, 1, 13, -1, 1, 0, 1, 1, 1, 3, 20, 32, 0, 2000, 0, 0, 75, 32, 7, 7, 7, 'A welcome gift for a new adventurer.'),
+    (900105, 2, 8,  'Welcome Greatsword',      32000, 4, 0, 0, 1, 17, -1, 1, 0, 1, 1, 1, 3, 37, 57, 0, 3600, 0, 0, 120, 32, 8, 7, 10, 'A welcome gift for a new adventurer.'),
+    (900107, 2, 2,  'Welcome Recruit''s Bow',  32080, 4, 0, 0, 1, 15, -1, 1, 0, 1, 1, 1, 3, 28, 44, 0, 2700, 2, 100, 65, 32, 7, 7, 7, 'A welcome gift for a new adventurer.');
 
 -- Caster weapons (class 2). subclass: 10 = staff, 15 = dagger, 19 = wand.
 -- InventoryType: 17 = two-hand (staff), 13 = one-hand (dagger), 26 = ranged (wand). Offense comes
 -- from Spell Power (45) + Intellect (5); the ~13 DPS is nominal so the item is a valid weapon.
+-- The wand is a ranged weapon, so RangedModRange = 100 (see the note on the melee kit above); the
+-- staff and dagger are melee and keep 0.
 INSERT INTO `item_template`
-    (`entry`, `class`, `subclass`, `name`, `displayid`, `Quality`, `Flags`, `BuyPrice`, `SellPrice`, `InventoryType`, `AllowableClass`, `ItemLevel`, `RequiredLevel`, `stackable`, `bonding`, `Material`, `sheath`, `dmg_min1`, `dmg_max1`, `dmg_type1`, `delay`, `ammo_type`, `MaxDurability`, `stat_type1`, `stat_value1`, `stat_type2`, `stat_value2`, `stat_type3`, `stat_value3`, `stat_type4`, `stat_value4`, `description`) VALUES
-    (900108, 2, 10, 'Welcome Acolyte''s Staff',       47435, 4, 0, 0, 1, 17, -1, 1, 0, 1, 1, 1, 2, 30, 45, 0, 3000, 0, 100, 45, 30, 5, 15, 7, 12, 32, 8, 'A welcome gift for a new spellcaster.'),
-    (900109, 2, 15, 'Welcome Initiate''s Spellblade', 58884, 4, 0, 0, 1, 13, -1, 1, 0, 1, 1, 1, 3, 18, 28, 0, 1800, 0, 55, 45, 18, 5, 8, 7, 7, 32, 7, 'A welcome gift for a new spellcaster.'),
-    (900106, 2, 19, 'Welcome Apprentice Wand',       35262, 4, 0, 0, 1, 26, -1, 1, 0, 1, 1, 1, 0, 18, 29, 6, 1800, 0, 55, 45, 12, 5, 6, 7, 7, 0, 0, 'A welcome gift for a new spellcaster.');
+    (`entry`, `class`, `subclass`, `name`, `displayid`, `Quality`, `Flags`, `BuyPrice`, `SellPrice`, `InventoryType`, `AllowableClass`, `ItemLevel`, `RequiredLevel`, `stackable`, `bonding`, `Material`, `sheath`, `dmg_min1`, `dmg_max1`, `dmg_type1`, `delay`, `ammo_type`, `RangedModRange`, `MaxDurability`, `stat_type1`, `stat_value1`, `stat_type2`, `stat_value2`, `stat_type3`, `stat_value3`, `stat_type4`, `stat_value4`, `description`) VALUES
+    (900108, 2, 10, 'Welcome Acolyte''s Staff',       47435, 4, 0, 0, 1, 17, -1, 1, 0, 1, 1, 1, 2, 30, 45, 0, 3000, 0, 0, 100, 45, 30, 5, 15, 7, 12, 32, 8, 'A welcome gift for a new spellcaster.'),
+    (900109, 2, 15, 'Welcome Initiate''s Spellblade', 58884, 4, 0, 0, 1, 13, -1, 1, 0, 1, 1, 1, 3, 18, 28, 0, 1800, 0, 0, 55, 45, 18, 5, 8, 7, 7, 32, 7, 'A welcome gift for a new spellcaster.'),
+    (900106, 2, 19, 'Welcome Apprentice Wand',       35262, 4, 0, 0, 1, 26, -1, 1, 0, 1, 1, 1, 0, 18, 29, 6, 1800, 0, 100, 55, 45, 12, 5, 6, 7, 7, 0, 0, 'A welcome gift for a new spellcaster.');
 
 -- Caster off-hand (class 4 = Armor, subclass 0 = Misc, InventoryType 23 = Held in off-hand).
 INSERT INTO `item_template`
