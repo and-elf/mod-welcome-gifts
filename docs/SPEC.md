@@ -69,10 +69,16 @@ icon and equipped model:
 | 900109 | Welcome Initiate's Spellblade | 58884       | Fang of Oblivion             |
 | 900111 | Welcome Tome of Arcane Secrets| 31805       | Tome of Arcane Domination    |
 
-> Note: item icons and equipped models are resolved **client-side** from
-> `displayid` via `ItemDisplayInfo.dbc`. A client that cached a custom entry
-> before the server had correct data will keep showing a missing icon /
-> non-equippable blob until its `Cache/WDB` folder is cleared and it relogs.
+> **Client patch required (3.3.5a).** A custom item entry is only fully usable
+> if it exists in the client's `DBFilesClient/Item.dbc`. The server's item-query
+> response supplies only the tooltip **name and stats** (cached in
+> `WDB/ItemCache.wdb`); the client reads the **inventory icon**, the **equip slot
+> / whether the item is equippable at all**, and the **equipped-weapon class used
+> for spell requirement checks** from its own `Item.dbc`. If entries
+> `900100`–`900111` are absent from the client's `Item.dbc`, the gifts show a
+> name but **no icon**, cannot be **right-click equipped**, and equipped weapons
+> raise *"Must have a melee weapon equipped"* on abilities. Clearing `WDB` does
+> **not** fix this (it is the wrong cache). See the *Client patch* section below.
 
 | Entry  | Item                          | Slot        | Key stats / role              |
 |--------|-------------------------------|-------------|-------------------------------|
@@ -93,6 +99,29 @@ The mailed item is the box (`900110`). Its `item_loot_template` yields, on open,
 2 bags, 2 rings, 1 neck, the melee kit (2×1H sword, 2H sword, bow) and the caster
 kit (staff, dagger, wand, off-hand tome) — 13 items, all `Chance` 100,
 `GroupId` 0 = guaranteed.
+
+## Client patch (`Item.dbc`)
+
+Because the custom entries do not ship in the retail client, the module provides
+a build tool that produces a **client patch MPQ** carrying an `Item.dbc` with the
+12 custom rows appended to the stock table. Every player must install this patch
+(or the gifts exhibit the icon / equip / weapon symptoms above).
+
+- Tooling lives in `tools/` (pure-Python, standard-library only; run with `uv`).
+- Input: the stock `DBFilesClient/Item.dbc` (extracted from the client, or the
+  server's `data/dbc/Item.dbc`) as the merge base, plus the module's
+  `data/sql/db-world/*.sql` as the **single source of truth** for the custom row
+  values — the DBC rows are parsed from the same `INSERT`s that populate
+  `item_template`, so the two can never drift.
+- Each custom `Item.dbc` row is
+  `(id, class, subclass, soundOverrideSubclassId = -1, material, displayId,
+  inventoryType, sheatheType)`, taken verbatim from the item's `item_template`
+  columns (`class`, `subclass`, `Material`, `displayid`, `InventoryType`,
+  `sheath`).
+- Output: a valid MPQ v1 archive (`patch-<letter>.mpq`, uncompressed
+  `DBFilesClient\Item.dbc`) to drop in the client's `Data/` folder, plus the
+  merged loose `Item.dbc` for admins who prefer their own MPQ tooling.
+- The tool never mutates the stock base file; it reads it and writes new outputs.
 
 ## Configuration
 
@@ -115,8 +144,11 @@ kit (staff, dagger, wand, off-hand tome) — 13 items, all `Chance` 100,
 ## Verification
 
 1. Apply the SQL, build with the module, start worldserver.
-2. Create a brand-new account and its first character; log in.
-3. Confirm a "Box of Welcome Gifts" mail arrives with the single box attachment.
-   Take the box, right-click to open, and confirm the bags + gear drop and are
-   equippable at level 1.
-4. Create a second character on the same account, log in: no new mail.
+2. Build the client patch (`tools/`) and install it in the test client's `Data/`
+   folder; clear the client's `Cache/` and relog so it re-reads `Item.dbc`.
+3. Create a brand-new account and its first character; log in.
+4. Confirm a "Box of Welcome Gifts" mail arrives with the single box attachment.
+   Take the box, right-click to open, and confirm the bags + gear drop, show
+   icons, are right-click equippable at level 1, and that equipped weapons let
+   abilities fire (no "Must have a melee weapon equipped").
+5. Create a second character on the same account, log in: no new mail.
